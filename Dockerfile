@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 
-FROM node:22-alpine AS build
+# The build output (HTML, JS, CSS) is the same for every platform, so this stage runs
+# once on the build machine's own platform instead of emulated (QEMU) for each target.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
