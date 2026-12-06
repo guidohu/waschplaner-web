@@ -1,9 +1,12 @@
-# Builds the website's Docker image for every version tag (v1.0.0, v1.2.3 …) and
-# publishes it to the GitHub Container Registry as ghcr.io/<owner>/<repo>.
+# Builds the website's Docker image and publishes it to the GitHub Container
+# Registry as ghcr.io/<owner>/<repo>, on every commit pushed to main and on every
+# version tag (v1.0.0, v1.2.3 …).
 #
-#   git tag v1.0.0 && git push origin v1.0.0
+#   git push origin main                       -> tags main, sha-<short sha>
+#   git tag v1.0.0 && git push origin v1.0.0   -> tags 1.0.0, 1.0, 1, latest
 #
-# The image gets the tags 1.0.0, 1.0, 1 and latest. What is baked into the site
+# latest only moves on a version tag, so servers that pull latest get releases,
+# not every commit. What is baked into the site
 # comes from repository variables (Settings → Secrets and variables → Actions →
 # Variables): VITE_APP_URL, VITE_REPO_URL, VITE_CONTACT_EMAIL, and the operator's
 # VITE_OPERATOR_NAME, VITE_OPERATOR_ADDRESS and VITE_OPERATOR_UID. The release
@@ -12,7 +15,13 @@ name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+# A newer commit on the same ref cancels a build still running for an older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -55,7 +64,9 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
-            type=raw,value=latest
+            type=raw,value=latest,enable=${{ startsWith(github.ref, 'refs/tags/v') }}
+            type=ref,event=branch
+            type=sha
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3

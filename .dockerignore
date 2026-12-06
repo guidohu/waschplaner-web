@@ -1,5 +1,14 @@
+# Keep the build context small and free of secrets: .git holds credentials (remote URL,
+# the checkout token in CI), .env holds the operator's details.
+.git
+.github
+.env
+.env.*
+!.env.example
 node_modules
 dist
-.env
-.github
 deploy
+docker-compose.yml
+Dockerfile
+.dockerignore
+**/.DS_Store

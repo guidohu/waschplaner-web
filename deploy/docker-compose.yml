@@ -7,7 +7,13 @@ name: waschplaner-web
 
 services:
   web:
-    image: ghcr.io/guidohu/waschplaner:${WEB_VERSION:-latest}
+    image: ghcr.io/guidohu/waschplaner-web:${WEB_VERSION:-latest}
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp            # nginx's pid and temp files; the rest of the filesystem is read-only
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     ports:
-      - "${WEB_PORT:-8081}:80"
+      - "${WEB_PORT:-8081}:8080"

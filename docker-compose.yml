@@ -17,6 +17,13 @@ services:
         VITE_OPERATOR_ADDRESS: ${VITE_OPERATOR_ADDRESS:-}
         VITE_OPERATOR_UID: ${VITE_OPERATOR_UID:-}
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp            # nginx's pid and temp files; the rest of the filesystem is read-only
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     ports:
-      # 8081, so it can run next to the app (which uses 8080).
-      - "${WEB_PORT:-8081}:80"
+      # 8081 on the host, so it can run next to the app (which uses 8080). Inside the
+      # container nginx listens on 8080, as it does not run as root.
+      - "${WEB_PORT:-8081}:8080"
