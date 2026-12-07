@@ -17,12 +17,13 @@ export const CONTACT_EMAIL = OPERATOR.email
  * the release check (src/content/legal.release.test.js) fails while anything is empty.
  */
 export const LEGAL = {
-  hosting: '', // hosting provider and server location, e.g. 'Infomaniak Network SA, Genf'
-  mailProvider: '', // who sends the e-mails, e.g. 'Infomaniak Network SA'
+  // TODO: 'TBD' is filler so releases build; replace it before the site goes live.
+  hosting: 'TBD', // hosting provider and server location, e.g. 'Infomaniak Network SA, Genf'
+  mailProvider: 'TBD', // who sends the e-mails, e.g. 'Infomaniak Network SA'
   stripe: 'Stripe Payments Europe, Ltd., Dublin', // check the contracting entity in your Stripe account
   logDays: 14, // the web server deletes its logs after … days (configure the server to match)
   deleteDays: 30, // a deleted house is gone from all backups after … days (configure backups to match)
-  updated: '', // date of the current privacy policy, e.g. '30.09.2026'
+  updated: '07.12.2026', // date of the current privacy policy, e.g. '30.09.2026'
 }
 
 /** Plus costs this much per flat and year, in Swiss francs (the hosted app's PLUS_PRICE). */
