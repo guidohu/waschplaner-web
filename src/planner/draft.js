@@ -89,17 +89,24 @@ export function planFile() {
   return { blob: new Blob([json], { type: 'application/json' }), name: `${name || 'waschplan'}.waschplan.json` }
 }
 
-/** Opens a saved plan; returns false if the text is not one. */
-export function openPlan(text) {
+/** The plan in a saved file's text, or null if the text is not one. */
+export function readPlan(text) {
   let data
   try {
     data = JSON.parse(text)
   } catch {
-    return false
+    return null
   }
-  if (data?.kind !== FILE_KIND || data.version !== VERSION || !Array.isArray(data.parties) || !Array.isArray(data.items)) return false
-  delete data.kind
-  Object.assign(draft, upgrade({ ...data, step: STEPS.indexOf('print'), planPending: false }))
+  if (data?.kind !== FILE_KIND || data.version !== VERSION || !Array.isArray(data.parties) || !Array.isArray(data.items)) return null
+  const { kind, ...plan } = data // eslint-disable-line no-unused-vars
+  return plan
+}
+
+/** Opens a saved plan (from readPlan, or a file's text); returns false if it is not one. */
+export function openPlan(planOrText) {
+  const plan = typeof planOrText === 'string' ? readPlan(planOrText) : planOrText
+  if (!plan) return false
+  Object.assign(draft, upgrade({ ...plan, step: STEPS.indexOf('print'), planPending: false }))
   return true
 }
 

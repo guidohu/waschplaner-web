@@ -7,13 +7,13 @@
 import { computed, ref } from 'vue'
 import BaseIcon from '../../components/BaseIcon.vue'
 import BaseModal from '../components/BaseModal.vue'
-import { draft, openPlan, overrideKey, parties, planFile, setOverride, slots, units, validEntries, validOverrides } from '../draft'
+import { draft, overrideKey, parties, setOverride, slots, units, validEntries, validOverrides } from '../draft'
+import { usePlanFile } from '../composables/usePlanFile'
 import { addDays, isoWeekNumber, weekStart } from '../lib/dates'
 import { fmtDateNum, fmtDateShort, fmtMin, fmtWeekRange, fmtWeekdayShort } from '../lib/format'
 import { kindIcon } from '../lib/resources'
 import { sheetsFor } from '../lib/printPlan'
 import { localBoards } from '../lib/localBoard'
-import { toast } from '../toast'
 import { t } from '../../i18n'
 
 // Two weeks per page, up to a whole year.
@@ -88,21 +88,7 @@ function resetChanges() {
 }
 
 // --- saving to and opening from a file ---
-const fileInput = ref(null)
-function saveFile() {
-  const { blob, name } = planFile()
-  const url = URL.createObjectURL(blob)
-  const a = Object.assign(document.createElement('a'), { href: url, download: name })
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-async function openFile(e) {
-  const file = e.target.files?.[0]
-  e.target.value = ''
-  if (!file) return
-  if (openPlan(await file.text())) toast(t('planner.file.opened'))
-  else toast(t('planner.file.invalid'), 'error', 5000)
-}
+const { fileInput, saveFile, chooseFile, openFile } = usePlanFile()
 </script>
 
 <template>
@@ -173,7 +159,7 @@ async function openFile(e) {
         <button type="button" class="btn ghost" @click="saveFile">
           <BaseIcon name="note" :size="18" /> {{ $t('planner.file.save') }}
         </button>
-        <button type="button" class="btn ghost" @click="fileInput.click()">
+        <button type="button" class="btn ghost" @click="chooseFile">
           <BaseIcon name="copy" :size="18" /> {{ $t('planner.file.open') }}
         </button>
         <input ref="fileInput" type="file" accept=".json,application/json" class="sr-only" tabindex="-1" @change="openFile">

@@ -13,7 +13,7 @@ import ScheduleEditorStats from './ScheduleEditorStats.vue'
 import { textOn } from '../lib/format'
 import { entriesBySlot, planStats } from '../lib/plan'
 import { kindIcon } from '../lib/resources'
-import { everyNWeeks, sameRule } from '../lib/recurrence'
+import { LAST_WEEK, everyNWeeks, monthly, sameRule } from '../lib/recurrence'
 import { addDays } from '../lib/dates'
 import { usePointerDrag } from '../composables/usePointerDrag'
 import { usePointerPaint } from '../composables/usePointerPaint'
@@ -167,7 +167,11 @@ function moveCell(fromKey, toKey) {
 const mode = ref('edit') // edit | paint
 const FREE = 'free'
 const brush = ref(null) // a flat's id or FREE
-const brushRepeat = ref('w1') // w1 = every week; w2a / w2b = every other week, from this or next week
+// w1 = every week; w2a / w2b = every other week, from this or next week;
+// m1 … m4 / m-1 = once a month, on the 1st … 4th or last of that weekday
+const brushRepeat = ref('w1')
+const BRUSH_MONTH_WEEKS = [1, 2, 3, 4, LAST_WEEK]
+const monthWeekKey = (n) => (n === LAST_WEEK ? 'last' : String(n))
 watch(
   () => props.parties,
   (list) => (brush.value = list.some((p) => p.id === brush.value) || brush.value === FREE ? brush.value : list[0]?.id ?? FREE),
@@ -176,6 +180,7 @@ watch(
 watch(mode, (m) => m === 'paint' && (view.value = 'week'))
 function brushRule() {
   if (brushRepeat.value === 'w1') return { cycle_weeks: 1, week_offset: 0, month_week: 0 }
+  if (brushRepeat.value.startsWith('m')) return monthly(Number(brushRepeat.value.slice(1)))
   return everyNWeeks(2, brushRepeat.value === 'w2a' ? props.from : addDays(props.from, 7))
 }
 usePointerPaint(weekArea, {
@@ -192,7 +197,8 @@ function paintCell(key) {
   let rules
   if (brush.value === FREE) rules = []
   else if (brushRepeat.value === 'w1') rules = [{ party_id: brush.value, ...rule }]
-  // Every other week: the flat of the other week stays, so two flats can take turns.
+  // Every other week or once a month: the cell's other rules stay, so flats can take
+  // turns ("every Wednesday A, but the 1st Wednesday B").
   else rules = [...cell.rules.filter((r) => !sameRule(r, rule)), { party_id: brush.value, ...rule }]
   const ids = new Set(cell.slots.map((s) => s.id))
   model.value = [
@@ -304,6 +310,9 @@ const scopeOptions = computed(() => [
                 <option value="w1">{{ $t('rule.freq.weekly') }}</option>
                 <option value="w2a">{{ $t('plan.paint.everyOtherThis') }}</option>
                 <option value="w2b">{{ $t('plan.paint.everyOtherNext') }}</option>
+                <optgroup :label="$t('rule.freq.monthly')">
+                  <option v-for="n in BRUSH_MONTH_WEEKS" :key="n" :value="`m${n}`">{{ $t('rule.short.monthly.' + monthWeekKey(n)) }}</option>
+                </optgroup>
               </select>
             </label>
           </div>
