@@ -25,7 +25,7 @@ export default [
       {
         list: [
           'The schedule stays saved in your browser. If you open the planner in the same browser again, it is still there.',
-          '**Save as a file** keeps the schedule on your device. With **Open a file** you keep editing it later, on another device too.',
+          '**Save as a file** keeps the schedule on your device. Later, choose **Edit an existing schedule** on the planner’s first page and open the file, on another device too.',
           '**Start over** deletes everything in this browser.',
         ],
       },

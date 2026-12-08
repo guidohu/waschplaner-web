@@ -26,7 +26,7 @@ export default [
       {
         list: [
           'Il piano resta salvato nel tuo browser. Se riapri il pianificatore nello stesso browser, lo ritrovi.',
-          '**Salva come file** conserva il piano sul tuo dispositivo. Con **Apri un file** continui a modificarlo più tardi, anche su un altro dispositivo.',
+          '**Salva come file** conserva il piano sul tuo dispositivo. Più tardi scegli **Modifica un piano esistente** sulla prima pagina del pianificatore e apri il file, anche su un altro dispositivo.',
           '**Ricomincia** cancella tutto in questo browser.',
         ],
       },

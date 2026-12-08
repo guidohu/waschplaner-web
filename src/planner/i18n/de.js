@@ -3,7 +3,7 @@
 export default {
   setup: {
     savedLocally: 'Alles bleibt in deinem Browser. Nichts wird an einen Server geschickt.',
-    steps: { print: 'Drucken' },
+    steps: { start: 'Start', print: 'Drucken' },
     house: {
       lead: 'In fünf kurzen Schritten entsteht euer Waschplan. Alles bleibt in deinem Browser, und du kannst jederzeit zurück.',
       nameHint: 'Steht oben auf dem ausgedruckten Plan.',
@@ -15,6 +15,17 @@ export default {
   planner: {
     title: 'Plan erstellen',
     badge: 'Läuft nur in deinem Browser',
+    start: {
+      title: 'Plan erstellen',
+      lead: 'Erstelle einen neuen Waschplan oder bearbeite einen, den du als Datei gespeichert hast. Alles bleibt in deinem Browser.',
+      newTitle: 'Neuen Plan erstellen',
+      newText: 'In fünf kurzen Schritten: Haus, Waschküche, Zeiten, fester Plan und Drucken.',
+      continueTitle: 'Angefangenen Plan fortsetzen',
+      continueText: '«{house}» ist in diesem Browser gespeichert. Für einen leeren Plan: «Neu beginnen» unten.',
+      unnamed: 'Ohne Namen',
+      fileTitle: 'Bestehenden Plan bearbeiten',
+      fileText: 'Öffne eine Datei, die du im letzten Schritt gespeichert hast – auch von einem anderen Gerät.',
+    },
     suggest: {
       lead: 'Ein paar kurze Fragen, dann schlagen wir eine faire Verteilung vor. Danach kannst du alles einzeln anpassen.',
       modeLabel: 'Was bekommt eine Wohnung?',
@@ -67,8 +78,6 @@ export default {
       open: 'Datei öffnen',
       opened: 'Plan geöffnet',
       invalid: 'Diese Datei ist kein Waschplaner-Plan.',
-      resumeTitle: 'Schon einen Plan gespeichert?',
-      resumeText: 'Öffne die Datei, um ihn weiter zu bearbeiten – auch auf einem anderen Gerät.',
       replaceTitle: 'Plan aus der Datei öffnen?',
       replaceText: 'Der Plan, den du gerade bearbeitest, wird durch den Plan aus der Datei ersetzt. Speichere ihn vorher als Datei, wenn du ihn behalten willst.',
       replaceOk: 'Plan ersetzen',

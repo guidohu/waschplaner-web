@@ -28,7 +28,7 @@ export default [
       {
         list: [
           'Der Plan bleibt in deinem Browser gespeichert. Öffnest du den Planer im selben Browser wieder, ist er noch da.',
-          '**Als Datei speichern** sichert den Plan auf deinem Gerät. Mit **Datei öffnen** bearbeitest du ihn später weiter, auch auf einem anderen Gerät.',
+          '**Als Datei speichern** sichert den Plan auf deinem Gerät. Später wählst du auf der ersten Seite des Planers **Bestehenden Plan bearbeiten** und öffnest die Datei, auch auf einem anderen Gerät.',
           '**Neu beginnen** löscht alles in diesem Browser.',
         ],
       },

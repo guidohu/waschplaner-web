@@ -2,7 +2,7 @@
 export default {
   setup: {
     savedLocally: 'Everything stays in your browser. Nothing is sent to a server.',
-    steps: { print: 'Print' },
+    steps: { start: 'Start', print: 'Print' },
     house: {
       lead: 'Your laundry schedule is ready in five short steps. Everything stays in your browser, and you can go back at any time.',
       nameHint: 'Shown at the top of the printed schedule.',
@@ -14,6 +14,17 @@ export default {
   planner: {
     title: 'Create a schedule',
     badge: 'Runs only in your browser',
+    start: {
+      title: 'Create a schedule',
+      lead: 'Create a new laundry schedule or edit one you saved as a file. Everything stays in your browser.',
+      newTitle: 'Create a new schedule',
+      newText: 'In five short steps: house, laundry room, times, regular schedule and printing.',
+      continueTitle: 'Continue your schedule',
+      continueText: '“{house}” is saved in this browser. For an empty schedule: “Start over” below.',
+      unnamed: 'Untitled',
+      fileTitle: 'Edit an existing schedule',
+      fileText: 'Open a file you saved in the last step – from another device too.',
+    },
     suggest: {
       lead: 'A few quick questions, then we suggest a fair split. You can adjust everything afterwards.',
       modeLabel: 'What does a flat get?',
@@ -66,8 +77,6 @@ export default {
       open: 'Open a file',
       opened: 'Schedule opened',
       invalid: 'This file is not a Waschplaner schedule.',
-      resumeTitle: 'Saved a schedule before?',
-      resumeText: 'Open the file to keep editing it – on another device too.',
       replaceTitle: 'Open the schedule from the file?',
       replaceText: 'The schedule you are working on will be replaced by the one in the file. Save it as a file first if you want to keep it.',
       replaceOk: 'Replace schedule',

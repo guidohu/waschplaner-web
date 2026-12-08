@@ -3,7 +3,7 @@
 export default {
   setup: {
     savedLocally: 'Tutto resta nel tuo browser. Niente viene inviato a un server.',
-    steps: { print: 'Stampa' },
+    steps: { start: 'Inizio', print: 'Stampa' },
     house: {
       lead: 'In cinque brevi passi il vostro piano del bucato è pronto. Tutto resta nel tuo browser, e puoi tornare indietro in qualsiasi momento.',
       nameHint: 'Appare in alto sul piano stampato.',
@@ -15,6 +15,17 @@ export default {
   planner: {
     title: 'Crea un piano',
     badge: 'Funziona solo nel tuo browser',
+    start: {
+      title: 'Crea un piano',
+      lead: 'Crea un nuovo piano della lavanderia o modificane uno che hai salvato come file. Tutto resta nel tuo browser.',
+      newTitle: 'Crea un nuovo piano',
+      newText: 'In cinque brevi passi: stabile, lavanderia, orari, piano fisso e stampa.',
+      continueTitle: 'Continua il piano iniziato',
+      continueText: '«{house}» è salvato in questo browser. Per un piano vuoto: «Ricomincia» qui sotto.',
+      unnamed: 'Senza nome',
+      fileTitle: 'Modifica un piano esistente',
+      fileText: 'Apri un file salvato nell’ultimo passo – anche da un altro dispositivo.',
+    },
     suggest: {
       lead: 'Qualche breve domanda, poi proponiamo una ripartizione equa. Dopo puoi adattare tutto.',
       modeLabel: 'Che cosa riceve un appartamento?',
@@ -67,8 +78,6 @@ export default {
       open: 'Apri un file',
       opened: 'Piano aperto',
       invalid: 'Questo file non è un piano di Waschplaner.',
-      resumeTitle: 'Hai già salvato un piano?',
-      resumeText: 'Apri il file per continuare a modificarlo – anche su un altro dispositivo.',
       replaceTitle: 'Aprire il piano dal file?',
       replaceText: 'Il piano che stai modificando verrà sostituito da quello del file. Salvalo prima come file se vuoi conservarlo.',
       replaceOk: 'Sostituisci il piano',

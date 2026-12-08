@@ -3,7 +3,7 @@
 export default {
   setup: {
     savedLocally: 'Tout reste dans votre navigateur. Rien n’est envoyé à un serveur.',
-    steps: { print: 'Imprimer' },
+    steps: { start: 'Début', print: 'Imprimer' },
     house: {
       lead: 'Votre plan de lessive est prêt en cinq étapes courtes. Tout reste dans votre navigateur, et vous pouvez revenir en arrière à tout moment.',
       nameHint: 'Affiché en haut du planning imprimé.',
@@ -15,6 +15,17 @@ export default {
   planner: {
     title: 'Créer un planning',
     badge: 'Fonctionne uniquement dans votre navigateur',
+    start: {
+      title: 'Créer un planning',
+      lead: 'Créez un nouveau planning de buanderie ou modifiez-en un que vous avez enregistré comme fichier. Tout reste dans votre navigateur.',
+      newTitle: 'Créer un nouveau planning',
+      newText: 'En cinq étapes courtes : immeuble, buanderie, horaires, planning fixe et impression.',
+      continueTitle: 'Continuer le planning commencé',
+      continueText: '« {house} » est enregistré dans ce navigateur. Pour un planning vide : « Recommencer » ci-dessous.',
+      unnamed: 'Sans nom',
+      fileTitle: 'Modifier un planning existant',
+      fileText: 'Ouvrez un fichier enregistré à la dernière étape – aussi depuis un autre appareil.',
+    },
     suggest: {
       lead: 'Quelques questions rapides, puis nous proposons une répartition équitable. Vous pourrez ensuite tout adapter.',
       modeLabel: 'Que reçoit un appartement ?',
@@ -67,8 +78,6 @@ export default {
       open: 'Ouvrir un fichier',
       opened: 'Planning ouvert',
       invalid: 'Ce fichier n’est pas un planning Waschplaner.',
-      resumeTitle: 'Vous avez déjà enregistré un planning ?',
-      resumeText: 'Ouvrez le fichier pour continuer à le modifier – aussi sur un autre appareil.',
       replaceTitle: 'Ouvrir le planning du fichier ?',
       replaceText: 'Le planning en cours sera remplacé par celui du fichier. Enregistrez-le d’abord comme fichier si vous voulez le garder.',
       replaceOk: 'Remplacer le planning',

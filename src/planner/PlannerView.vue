@@ -1,9 +1,10 @@
 <script setup>
-// The browser planner: five short steps from "name your house" to a printed
+// The browser planner: start new or open a saved file, then five short steps from "name your house" to a printed
 // plan for up to a year. Adapted from the app's setup wizard
 // (frontend/src/views/setup/SetupView.vue); nothing here talks to a server.
 import { computed, nextTick, watch } from 'vue'
 import BaseIcon from '../components/BaseIcon.vue'
+import StepStart from './steps/StepStart.vue'
 import StepHouse from './steps/StepHouse.vue'
 import StepMachines from './steps/StepMachines.vue'
 import StepTimes from './steps/StepTimes.vue'
@@ -20,7 +21,7 @@ import './planner.css'
 
 usePageTitle(() => t('planner.title'))
 const confirm = useConfirm()
-const COMPONENTS = [StepHouse, StepMachines, StepTimes, StepPlan, StepPrint]
+const COMPONENTS = [StepStart, StepHouse, StepMachines, StepTimes, StepPlan, StepPrint]
 const last = STEPS.length - 1
 
 /** Why a step cannot be completed yet, or '' if it can. */
@@ -117,7 +118,7 @@ async function startOver() {
         </button>
         <span v-else />
         <span class="setup-blocker" role="status">{{ blocker }}</span>
-        <button v-if="draft.step < last" type="button" class="btn" :disabled="!!blocker" @click="draft.step++">
+        <button v-if="draft.step > 0 && draft.step < last" type="button" class="btn" :disabled="!!blocker" @click="draft.step++">
           {{ $t('common.next') }} <BaseIcon name="arrow-right" :size="18" />
         </button>
       </div>

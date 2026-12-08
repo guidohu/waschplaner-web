@@ -1,14 +1,8 @@
 <script setup>
 import BaseCallout from '../../components/BaseCallout.vue'
-import BaseIcon from '../../components/BaseIcon.vue'
 import BaseColorDot from '../components/BaseColorDot.vue'
 import BaseStepper from '../../components/BaseStepper.vue'
 import { draft, fillByFloor, fillNumbered, parties, setPartyColor, setPartyCount, setPartyName } from '../draft'
-import { usePlanFile } from '../composables/usePlanFile'
-
-// A plan saved as a file (on the last step) can be opened here to edit it again,
-// also in another browser or on another device.
-const { fileInput, chooseFile, openFile } = usePlanFile()
 </script>
 
 <template>
@@ -17,16 +11,6 @@ const { fileInput, chooseFile, openFile } = usePlanFile()
       <h1 tabindex="-1">{{ $t('setup.house.title') }}</h1>
       <p class="lead">{{ $t('setup.house.lead') }}</p>
     </header>
-
-    <div class="card resume-card">
-      <span class="resume-icon"><BaseIcon name="upload" :size="20" /></span>
-      <div class="resume-text">
-        <h2>{{ $t('planner.file.resumeTitle') }}</h2>
-        <p class="muted small">{{ $t('planner.file.resumeText') }}</p>
-      </div>
-      <button type="button" class="btn ghost sm" @click="chooseFile">{{ $t('planner.file.open') }}</button>
-      <input ref="fileInput" type="file" accept=".json,application/json" class="sr-only" tabindex="-1" @change="openFile">
-    </div>
 
     <div class="card stack">
       <label class="field">
@@ -88,18 +72,6 @@ const { fileInput, chooseFile, openFile } = usePlanFile()
 </template>
 
 <style scoped>
-.resume-card { display: flex; align-items: center; gap: 0.9rem; }
-.resume-icon {
-  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--primary-soft); color: var(--primary);
-}
-.resume-text { flex: 1; min-width: 0; }
-.resume-text h2 { font-size: 1.02rem; margin: 0 0 0.15rem; }
-.resume-text p { margin: 0; }
-@media (max-width: 560px) {
-  .resume-card { flex-wrap: wrap; }
-  .resume-card .btn { flex-basis: 100%; }
-}
 .quickfill { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
 .quickfill .chip { font-size: 0.84rem; min-height: 32px; padding: 0.2rem 0.7rem; }
 </style>

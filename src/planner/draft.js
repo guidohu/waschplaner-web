@@ -14,11 +14,14 @@ const VERSION = 1
 /** What a saved plan file says it is. */
 export const FILE_KIND = 'waschplaner-plan'
 
-export const STEPS = ['house', 'machines', 'times', 'plan', 'print']
+export const STEPS = ['start', 'house', 'machines', 'times', 'plan', 'print']
+// Drafts kept from before the 'start' step count their step one lower (see restore).
+const FLOW = 2
 
 function freshDraft() {
   return {
     version: VERSION,
+    flow: FLOW,
     step: 0,
     houseName: '',
     parties: [1, 2, 3, 4].map((n) => ({ id: `p${n}`, name: '', edited: false })),
@@ -54,7 +57,7 @@ function upgrade(saved) {
 function restore() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
-    if (saved?.version === VERSION) return upgrade(saved)
+    if (saved?.version === VERSION) return upgrade(saved.flow === FLOW ? saved : { ...saved, step: (saved.step || 0) + 1 })
   } catch {
     /* ignore unreadable drafts */
   }
@@ -74,6 +77,9 @@ watch(
   },
   { deep: true },
 )
+
+/** Whether the plan in progress has anything worth keeping (or that a file would replace). */
+export const hasWork = () => !!draft.houseName.trim() || draft.entries.length > 0 || draft.parties.some((p) => p.edited)
 
 export function resetDraft() {
   Object.assign(draft, freshDraft())

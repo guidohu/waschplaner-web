@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FILE_KIND, draft, openPlan, planFile, readPlan, resetDraft } from './draft'
+import { FILE_KIND, STEPS, draft, openPlan, planFile, readPlan, resetDraft } from './draft'
 
 describe('plan files', () => {
   it('opens a saved plan again, on the last step', async () => {
@@ -14,7 +14,7 @@ describe('plan files', () => {
     expect(draft.houseName).toBe('Musterweg 1')
     expect(draft.entries).toHaveLength(1)
     expect(draft.entries[0].month_week).toBe(2)
-    expect(draft.step).toBe(4)
+    expect(draft.step).toBe(STEPS.indexOf('print'))
     expect(draft.planPending).toBe(false)
   })
 

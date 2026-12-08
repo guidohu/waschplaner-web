@@ -26,7 +26,7 @@ export default [
       {
         list: [
           'Le planning reste enregistré dans votre navigateur. Si vous rouvrez le planificateur dans le même navigateur, il est toujours là.',
-          '**Enregistrer comme fichier** conserve le planning sur votre appareil. Avec **Ouvrir un fichier**, vous le modifiez plus tard, aussi sur un autre appareil.',
+          '**Enregistrer comme fichier** conserve le planning sur votre appareil. Plus tard, choisissez **Modifier un planning existant** sur la première page du planificateur et ouvrez le fichier, aussi sur un autre appareil.',
           '**Recommencer** efface tout dans ce navigateur.',
         ],
       },

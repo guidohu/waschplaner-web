@@ -1,14 +1,10 @@
-// Saving the plan to a file and opening a saved one: from the top bar on every
-// step, so a plan saved earlier (or on another device) can be edited again from
-// the start, and from the last step. Nothing leaves the browser.
+// Saving the plan to a file and opening a saved one: on the first step (to edit a
+// plan saved earlier, also on another device) and on the last. Nothing leaves the browser.
 import { ref } from 'vue'
-import { draft, openPlan, planFile, readPlan } from '../draft'
+import { hasWork, openPlan, planFile, readPlan } from '../draft'
 import { askConfirm } from './useConfirm'
 import { toast } from '../toast'
 import { t } from '../../i18n'
-
-/** Whether the plan in progress has anything a file would overwrite. */
-const hasWork = () => !!draft.houseName.trim() || draft.entries.length > 0 || draft.parties.some((p) => p.edited)
 
 export function usePlanFile() {
   // Bind to a hidden <input type="file" accept=".json,application/json"> with @change="openFile".
