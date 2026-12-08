@@ -13,7 +13,6 @@ import TheConfirmHost from './components/TheConfirmHost.vue'
 import TheToastHost from './components/TheToastHost.vue'
 import { STEPS, draft, parties, resetDraft, units } from './draft'
 import { useConfirm } from './composables/useConfirm'
-import { usePlanFile } from './composables/usePlanFile'
 import { layoutDays, windowsError, windowsOn } from './lib/slotLayout'
 import { usePageTitle } from '../composables/usePageTitle'
 import { t } from '../i18n'
@@ -21,8 +20,6 @@ import './planner.css'
 
 usePageTitle(() => t('planner.title'))
 const confirm = useConfirm()
-// Open a saved plan on any step, not only on the last one (which a new browser cannot reach yet).
-const { fileInput, chooseFile, openFile } = usePlanFile()
 const COMPONENTS = [StepHouse, StepMachines, StepTimes, StepPlan, StepPrint]
 const last = STEPS.length - 1
 
@@ -87,10 +84,6 @@ async function startOver() {
     <div class="planner-top no-print">
       <div class="planner-top-inner">
         <span class="planner-badge"><BaseIcon name="shield" :size="16" /> {{ $t('planner.badge') }}</span>
-        <button type="button" class="link-btn small planner-open" @click="chooseFile">
-          <BaseIcon name="copy" :size="16" /> {{ $t('planner.file.open') }}
-        </button>
-        <input ref="fileInput" type="file" accept=".json,application/json" class="sr-only" tabindex="-1" @change="openFile">
       </div>
       <nav class="setup-progress" :aria-label="$t('setup.progress')">
         <ol>
@@ -146,11 +139,7 @@ async function startOver() {
   background: radial-gradient(1100px 420px at 50% -120px, var(--primary-soft), transparent 70%), var(--bg);
 }
 .planner-top { border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 88%, transparent); }
-.planner-top-inner {
-  max-width: 1120px; margin: 0 auto; padding: 0.7rem 1rem 0;
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem;
-}
-.planner-open { display: inline-flex; align-items: center; gap: 0.35rem; }
+.planner-top-inner { max-width: 1120px; margin: 0 auto; padding: 0.7rem 1rem 0; display: flex; justify-content: center; }
 .planner-badge {
   display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.75rem; border-radius: 999px;
   font-size: 0.82rem; font-weight: 650; background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border);

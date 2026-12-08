@@ -67,6 +67,8 @@ export default {
       open: 'Ouvrir un fichier',
       opened: 'Planning ouvert',
       invalid: 'Ce fichier n’est pas un planning Waschplaner.',
+      resumeTitle: 'Vous avez déjà enregistré un planning ?',
+      resumeText: 'Ouvrez le fichier pour continuer à le modifier – aussi sur un autre appareil.',
       replaceTitle: 'Ouvrir le planning du fichier ?',
       replaceText: 'Le planning en cours sera remplacé par celui du fichier. Enregistrez-le d’abord comme fichier si vous voulez le garder.',
       replaceOk: 'Remplacer le planning',

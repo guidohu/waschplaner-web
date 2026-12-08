@@ -157,10 +157,10 @@ const { fileInput, saveFile, chooseFile, openFile } = usePlanFile()
       </div>
       <div class="row">
         <button type="button" class="btn ghost" @click="saveFile">
-          <BaseIcon name="note" :size="18" /> {{ $t('planner.file.save') }}
+          <BaseIcon name="download" :size="18" /> {{ $t('planner.file.save') }}
         </button>
         <button type="button" class="btn ghost" @click="chooseFile">
-          <BaseIcon name="copy" :size="18" /> {{ $t('planner.file.open') }}
+          <BaseIcon name="upload" :size="18" /> {{ $t('planner.file.open') }}
         </button>
         <input ref="fileInput" type="file" accept=".json,application/json" class="sr-only" tabindex="-1" @change="openFile">
       </div>
@@ -293,7 +293,8 @@ const { fileInput, saveFile, chooseFile, openFile } = usePlanFile()
 .week-table { flex: 1; width: 100%; border-collapse: collapse; table-layout: fixed; }
 .week-table th, .week-table td { border: 0.15cqw solid #9aa3ad; padding: 0.4cqw 0.7cqw; vertical-align: middle; }
 .week-table thead th { background: #eef1f4; font-size: 1.45cqw; text-align: center; height: 3.4cqw; }
-.time-col { width: 17cqw; white-space: nowrap; font-size: 1.45cqw; font-variant-numeric: tabular-nums; text-align: left !important; background: #f6f7f9; }
+/* Just wide enough for "07:00–12:30" in bold (about 10cqw with padding), so the days get the rest. */
+.time-col { width: 12cqw; white-space: nowrap; font-size: 1.45cqw; font-variant-numeric: tabular-nums; text-align: left !important; background: #f6f7f9; }
 tbody .time-col { font-weight: 700; }
 .week-table td {
   background: color-mix(in srgb, var(--flat) 16%, #fff); border-left: 0.9cqw solid var(--flat);

@@ -67,6 +67,8 @@ export default {
       open: 'Datei öffnen',
       opened: 'Plan geöffnet',
       invalid: 'Diese Datei ist kein Waschplaner-Plan.',
+      resumeTitle: 'Schon einen Plan gespeichert?',
+      resumeText: 'Öffne die Datei, um ihn weiter zu bearbeiten – auch auf einem anderen Gerät.',
       replaceTitle: 'Plan aus der Datei öffnen?',
       replaceText: 'Der Plan, den du gerade bearbeitest, wird durch den Plan aus der Datei ersetzt. Speichere ihn vorher als Datei, wenn du ihn behalten willst.',
       replaceOk: 'Plan ersetzen',

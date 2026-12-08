@@ -67,6 +67,8 @@ export default {
       open: 'Apri un file',
       opened: 'Piano aperto',
       invalid: 'Questo file non è un piano di Waschplaner.',
+      resumeTitle: 'Hai già salvato un piano?',
+      resumeText: 'Apri il file per continuare a modificarlo – anche su un altro dispositivo.',
       replaceTitle: 'Aprire il piano dal file?',
       replaceText: 'Il piano che stai modificando verrà sostituito da quello del file. Salvalo prima come file se vuoi conservarlo.',
       replaceOk: 'Sostituisci il piano',

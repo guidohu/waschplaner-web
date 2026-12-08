@@ -66,6 +66,8 @@ export default {
       open: 'Open a file',
       opened: 'Schedule opened',
       invalid: 'This file is not a Waschplaner schedule.',
+      resumeTitle: 'Saved a schedule before?',
+      resumeText: 'Open the file to keep editing it – on another device too.',
       replaceTitle: 'Open the schedule from the file?',
       replaceText: 'The schedule you are working on will be replaced by the one in the file. Save it as a file first if you want to keep it.',
       replaceOk: 'Replace schedule',
